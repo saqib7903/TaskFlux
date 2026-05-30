@@ -1,7 +1,8 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { TaskProvider, useTasks } from './context/TaskContext';
+import { TaskProvider } from './context/TaskContext';
+import { ToastProvider, useToasts } from './context/ToastContext';
 
 // Import Pages
 import Login from './pages/Login';
@@ -65,7 +66,7 @@ const PublicRoute = ({ children }) => {
 
 // Global Toast Renderer Component
 const ToastRenderer = () => {
-  const { toasts, removeToast } = useTasks();
+  const { toasts, removeToast } = useToasts();
   
   return (
     <div className="toast-container">
@@ -107,7 +108,6 @@ function AppRoutes() {
           <ProtectedRoute>
             <TaskProvider>
               <Dashboard />
-              <ToastRenderer />
             </TaskProvider>
           </ProtectedRoute>
         } 
@@ -140,9 +140,12 @@ function AppRoutes() {
 function App() {
   return (
     <Router>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AppRoutes />
+          <ToastRenderer />
+        </AuthProvider>
+      </ToastProvider>
     </Router>
   );
 }

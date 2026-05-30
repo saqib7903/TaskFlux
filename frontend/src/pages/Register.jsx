@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToasts } from '../context/ToastContext';
 
 function Register() {
   const navigate = useNavigate();
   const { register } = useAuth();
+  const { addToast } = useToasts();
   
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -38,7 +40,9 @@ function Register() {
       await register({ name, email, password });
       navigate('/dashboard');
     } catch (err) {
-      setFormError(err.message || 'Registration failed. Try using another email.');
+      const errMsg = err.message || 'Registration failed. Try using another email.';
+      setFormError(errMsg);
+      addToast(errMsg, 'error');
     } finally {
       setIsSubmitting(false);
     }

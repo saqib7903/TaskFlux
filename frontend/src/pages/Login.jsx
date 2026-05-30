@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToasts } from '../context/ToastContext';
 
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { addToast } = useToasts();
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,7 +28,9 @@ function Login() {
       await login({ email, password });
       navigate('/dashboard');
     } catch (err) {
-      setFormError(err.message || 'Incorrect credentials. Please try again.');
+      const errMsg = err.message || 'Incorrect credentials. Please try again.';
+      setFormError(errMsg);
+      addToast(errMsg, 'error');
     } finally {
       setIsSubmitting(false);
     }

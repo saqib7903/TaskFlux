@@ -1,4 +1,29 @@
 {
-  "users": [],
-  "tasks": []
+  "users": [
+    {
+      "_id": "user_kxpjs838m",
+      "name": "Saqib",
+      "email": "saqib7@gmail.com",
+      "password": "$2a$10$y2Je/jnahbjXa65mKEUkzep0GJHr8xOhpgJedyWrE0ICeqcY2vtcO",
+      "createdAt": "2026-05-30T18:13:12.633Z"
+    },
+    {
+      "_id": "user_woal0zapr",
+      "name": "Mohd Saqib",
+      "email": "saqib08011@gmail.com",
+      "password": "$2a$10$I1guYONGPgPRGG8eZAnsoeNzxDMlI7MQAr80WEd10Av8ux1gAKd3G",
+      "createdAt": "2026-05-30T18:33:00.591Z"
+    }
+  ],
+  "tasks": [
+    {
+      "_id": "task_d77p4bus8",
+      "title": "Get a job",
+      "description": "learn mern",
+      "stage": "Done",
+      "userId": "user_woal0zapr",
+      "createdAt": "2026-05-30T18:33:20.400Z",
+      "updatedAt": "2026-05-30T18:33:48.194Z"
+    }
+  ]
 }

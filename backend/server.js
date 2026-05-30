@@ -7,7 +7,7 @@ const taskRoutes = require('./routes/taskRoutes');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
 
 // Load environment variables
-dotenv.config();
+dotenv.config({ path: require('path').join(__dirname, '.env') });
 
 // Initialize Database connection (handles Mongo with transparent JSON fallback)
 connectDB();
@@ -51,3 +51,4 @@ app.listen(PORT, () => {
   console.log(`🔒 Secure API endpoints bound to /api/auth and /api/tasks`);
   console.log(`===========================================================`);
 });
+// Trigger nodemon reload for new credentials 2

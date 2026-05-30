@@ -1,6 +1,7 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import { taskService } from '../services/api';
 import { useAuth } from './AuthContext';
+import { useToasts } from './ToastContext';
 
 const TaskContext = createContext(null);
 
@@ -9,22 +10,7 @@ export const TaskProvider = ({ children }) => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [toasts, setToasts] = useState([]);
-
-  // Setup toast notification helper
-  const addToast = (message, type = 'success') => {
-    const id = Math.random().toString(36).substr(2, 9);
-    setToasts((prev) => [...prev, { id, message, type }]);
-    
-    // Auto-remove toast after 4 seconds
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
-  };
-
-  const removeToast = (id) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  const { toasts, addToast, removeToast } = useToasts();
 
   // Fetch tasks whenever the logged-in user state changes
   const fetchTasks = async () => {
